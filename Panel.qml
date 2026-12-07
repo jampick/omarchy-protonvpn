@@ -4,6 +4,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Model.js" as Model
 
@@ -31,12 +32,12 @@ Panel {
   }
 
   // --- Theme ------------------------------------------------------------------
-  readonly property color foreground: bar ? bar.foreground : Color.foreground
-  readonly property color urgent: bar ? bar.urgent : Color.urgent
+  readonly property color foreground: bar ? bar.foreground : Commons.Color.foreground
+  readonly property color urgent: bar ? bar.urgent : Commons.Color.urgent
   readonly property color dim: Qt.darker(foreground, 1.55)
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
-  readonly property color hoverFill: bar ? Style.hoverFillFor(bar.foreground, Color.accent) : "transparent"
-  readonly property color selectedFill: bar ? Style.selectedFillFor(bar.foreground, Color.accent) : "transparent"
+  readonly property color hoverFill: bar ? Style.hoverFillFor(bar.foreground, Commons.Color.accent) : "transparent"
+  readonly property color selectedFill: bar ? Style.selectedFillFor(bar.foreground, Commons.Color.accent) : "transparent"
 
   // --- Derived state ----------------------------------------------------------
   // See Service.qml: `state` is taken by QQuickItem.
@@ -53,7 +54,7 @@ Panel {
   // unaided. Dimming it like an idle "off" would bury the one state that
   // needs a human.
   readonly property color barIconColor: {
-    if (leaking || blocked) return bar ? bar.urgent : Color.urgent
+    if (leaking || blocked) return bar ? bar.urgent : Commons.Color.urgent
     if (vpnState === "protected") return barForeground
     return Qt.darker(barForeground, 1.55)
   }
@@ -926,7 +927,7 @@ Panel {
           implicitHeight: settingValueText.implicitHeight + Style.space(6)
           color: "transparent"
           radius: Style.cornerRadius
-          borderSpec: Border.controlSpec(settingItem.hasCursor ? "hover-cursor" : "normal", root.foreground, Color.accent)
+          borderSpec: Border.controlSpec(settingItem.hasCursor ? "hover-cursor" : "normal", root.foreground, Commons.Color.accent)
 
           Text {
             id: settingValueText

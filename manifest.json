@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "jampick.protonvpn",
   "name": "Proton VPN",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": "jampick",
   "license": "MIT",
   "description": "Proton VPN state, quick connect, protection settings, and a country picker in the Omarchy bar.",
